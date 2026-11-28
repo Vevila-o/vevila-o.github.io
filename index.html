@@ -36,11 +36,21 @@ tailwind.config = {
         abpop: { from: { opacity: 0, scale: '.86' }, to: { opacity: 1, scale: '1' } },
         abhead: { from: { opacity: 0, translate: '-32px 0' }, to: { opacity: 1, translate: '0 0' } },
         abslide: { from: { opacity: 0, translate: '72px 0' }, to: { opacity: 1, translate: '0 0' } },
+        blob: {
+          '0%,100%': { borderRadius: '42% 58% 63% 37% / 45% 40% 60% 55%' },
+          '33%':     { borderRadius: '60% 40% 38% 62% / 55% 62% 38% 45%' },
+          '66%':     { borderRadius: '38% 62% 55% 45% / 62% 38% 62% 38%' },
+        },
+        slimecolor: {
+          '0%,100%': { backgroundPosition: '0% 50%' },
+          '50%':     { backgroundPosition: '100% 50%' },
+        },
       },
       animation: {
         abpop: 'abpop 700ms cubic-bezier(.2,.8,.2,1) both',
         abhead: 'abhead 600ms cubic-bezier(.2,.7,.2,1) both',
         abslide: 'abslide 800ms cubic-bezier(.2,.7,.2,1) both',
+        blob: 'blob 6s ease-in-out infinite, slimecolor 8s ease-in-out infinite',
       },
     },
   },
@@ -64,7 +74,7 @@ tailwind.config = {
 </section>
 
 <!-- 2 自我介紹 -->
-<section class="slide absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none group flex-row items-center gap-[120px] px-40 pb-40 pt-32 bg-paper text-ink" data-t="1.5" data-foot="text-mute2">
+<section class="slide absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none group flex-row items-center gap-[120px] px-40 pb-40 pt-32 bg-paper text-ink" data-t="1" data-foot="text-mute2">
   <div class="box-border h-[512px] w-[512px] flex-none translate-x-[87px] rounded-[256px] border-[6px] border-rose p-[10px] shadow-[24px_24px_0_0_#C6DD52] group-[.on]:animate-abpop motion-reduce:group-[.on]:animate-none">
     <img class="block h-[480px] w-[480px] rounded-[240px] bg-paper2 object-cover" alt="Vevila 的個人照片" src="img/avatar.jpg">
   </div>
@@ -95,13 +105,44 @@ tailwind.config = {
 <!-- 4 一個問題 -->
 <section class="slide absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none flex-col gap-11 px-[140px] pb-[150px] pt-[120px] bg-ink text-paper" data-t="2">
   <h2 class="m-0 text-[84px] font-black leading-[1.12] tracking-[-.01em]">然後，我問了<span class="text-lime">一個問題</span></h2>
-  <div class="relative rounded-[36px] bg-paper font-bold leading-[1.4] text-ink after:absolute after:-bottom-[34px] after:left-[70px] after:border-[18px] after:border-l-[22px] after:border-t-[20px] after:border-solid after:border-transparent after:border-l-paper after:border-t-paper after:content-[''] !bg-rose after:!border-l-rose after:!border-t-rose max-w-[1300px] px-16 py-12 text-[60px]">「社群是甚麼？<br>　那個……還有招實習生嗎？」</div>
+  <div class="relative rounded-[36px] bg-paper font-bold leading-[1.4] text-ink after:absolute after:-bottom-[34px] after:left-[70px] after:border-[18px] after:border-l-[22px] after:border-t-[20px] after:border-solid after:border-transparent after:border-l-paper after:border-t-paper after:content-[''] !bg-rose after:!border-l-rose after:!border-t-rose max-w-[1300px] px-16 py-12 text-[60px]">「社群是什麼？<br>　那個……還有招實習生嗎？」</div>
   <div class="flex gap-10 mt-[30px] step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
     <div class="flex flex-col gap-4 rounded-[28px] border-2 border-line bg-ink2 px-11 py-10 flex-1"><span class="font-en text-[28px] font-bold text-lime">原本的想像</span><h3 class="m-0 text-[44px] font-bold">都是大神的地方</h3><p class="text-[30px] leading-[1.6] text-mute">初學者好像沒有位置</p></div>
     <div class="grid w-[90px] place-items-center font-en text-[56px] text-lime">→</div>
     <div class="flex flex-col gap-4 rounded-[28px] border-2 border-line bg-ink2 px-11 py-10 flex-1 !border-lime"><span class="font-en text-[28px] font-bold text-lime">走進去之後</span><h3 class="m-0 text-[44px] font-bold">不只是學技術的地方</h3><p class="text-[30px] leading-[1.6] text-mute">認識不同背景的人，透過交流找到共同興趣</p></div>
   </div>
-  <aside>需要補：當時問了什麼、在哪個攤位問的。這個問題是整場的主線起點。</aside>
+  <aside>這個問題是整場的主線起點。口頭補充：在哪個攤位、當時為什麼這樣問。</aside>
+</section>
+
+<!-- 4.5 史萊姆 -->
+<section class="slide group/slime absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none flex-col gap-6 px-[140px] pb-[150px] pt-[120px] bg-ink text-paper" data-t="1.5">
+  <h2 class="m-0 text-center text-[84px] font-black leading-[1.12] tracking-[-.01em]">社群，有點像<span class="text-lime">史萊姆</span></h2>
+  <div class="grid flex-1 grid-cols-[1fr_540px_1fr] items-center gap-14">
+    <div class="flex flex-col items-end gap-6 text-right step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
+      <div class="flex flex-wrap justify-end gap-3">
+        <span class="rounded-full border-2 border-line bg-ink2 px-6 py-2 text-[28px] font-bold">膠水</span>
+        <span class="rounded-full border-2 border-line bg-ink2 px-6 py-2 text-[28px] font-bold">成型水</span>
+        <span class="rounded-full border-2 border-line bg-ink2 px-6 py-2 text-[28px] font-bold">甘油</span>
+        <span class="rounded-full border-2 border-dashed border-line px-6 py-2 text-[28px] font-bold text-mute">＋ 刮鬍泡？</span>
+      </div>
+      <p class="m-0 text-[32px] leading-[1.5] text-mute">不同材料 →<br><span class="text-[44px] font-bold text-paper">不同角色的人</span><br>因為喜歡技術混在一起</p>
+    </div>
+    <div class="relative h-[540px] w-[540px]">
+      <div class="absolute inset-0 grid place-items-center transition-transform duration-700 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:transition-none group-has-[.split.show]/slime:scale-[.6]">
+        <div class="absolute inset-0 rounded-[42%_58%_63%_37%/45%_40%_60%_55%] animate-blob [background-image:linear-gradient(135deg,#C6DD52,#F27CAB,#7FC8F8,#C6DD52)] [background-size:300%_300%] shadow-[0_40px_120px_-30px_rgba(242,124,171,.6)] motion-reduce:animate-none"></div>
+        <span class="relative font-en text-[60px] font-bold text-ink">Community</span>
+      </div>
+      <div class="absolute left-1/2 top-1/2 h-[150px] w-[150px] -ml-[75px] -mt-[75px] rounded-[42%_58%_63%_37%/45%_40%_60%_55%] animate-blob [animation-delay:-2s] [background-image:linear-gradient(135deg,#C6DD52,#F27CAB,#7FC8F8,#C6DD52)] [background-size:300%_300%] scale-0 opacity-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:animate-none motion-reduce:transition-none group-has-[.split.show]/slime:translate-x-[200px] group-has-[.split.show]/slime:translate-y-[-170px] group-has-[.split.show]/slime:scale-100 group-has-[.split.show]/slime:opacity-100"></div>
+      <div class="absolute left-1/2 top-1/2 h-[110px] w-[110px] -ml-[55px] -mt-[55px] rounded-[42%_58%_63%_37%/45%_40%_60%_55%] animate-blob [animation-delay:-4s] [background-image:linear-gradient(135deg,#C6DD52,#F27CAB,#7FC8F8,#C6DD52)] [background-size:300%_300%] scale-0 opacity-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:animate-none motion-reduce:transition-none group-has-[.split.show]/slime:translate-x-[215px] group-has-[.split.show]/slime:translate-y-[160px] group-has-[.split.show]/slime:scale-100 group-has-[.split.show]/slime:opacity-100"></div>
+      <div class="absolute left-1/2 top-1/2 h-[90px] w-[90px] -ml-[45px] -mt-[45px] rounded-[42%_58%_63%_37%/45%_40%_60%_55%] animate-blob [animation-delay:-1s] [background-image:linear-gradient(135deg,#C6DD52,#F27CAB,#7FC8F8,#C6DD52)] [background-size:300%_300%] scale-0 opacity-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:animate-none motion-reduce:transition-none group-has-[.split.show]/slime:translate-x-[-205px] group-has-[.split.show]/slime:translate-y-[175px] group-has-[.split.show]/slime:scale-100 group-has-[.split.show]/slime:opacity-100"></div>
+      <div class="absolute left-1/2 top-1/2 h-[70px] w-[70px] -ml-[35px] -mt-[35px] rounded-[42%_58%_63%_37%/45%_40%_60%_55%] animate-blob [animation-delay:-3s] [background-image:linear-gradient(135deg,#C6DD52,#F27CAB,#7FC8F8,#C6DD52)] [background-size:300%_300%] scale-0 opacity-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:animate-none motion-reduce:transition-none group-has-[.split.show]/slime:translate-x-[-215px] group-has-[.split.show]/slime:translate-y-[-175px] group-has-[.split.show]/slime:scale-100 group-has-[.split.show]/slime:opacity-100"></div>
+    </div>
+    <div class="flex flex-col items-start gap-6 text-left step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
+      <p class="m-0 text-[32px] leading-[1.5] text-mute">一次次攪拌 →<br><span class="text-[44px] font-bold text-paper">一次次交流</span><br>連結越來越緊密</p>
+    </div>
+  </div>
+  <p class="split m-0 text-center text-[44px] font-bold leading-[1.4] text-lime step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">就算被分開，也還是史萊姆。</p>
+  <aside>抱歉，因為我真的很喜歡看別人玩史萊姆。這個比喻會在最後一段收回來。</aside>
 </section>
 
 <!-- 5 Ruby Taiwan -->
@@ -175,7 +216,8 @@ tailwind.config = {
   <div class="flex flex-1 items-end justify-between gap-10 step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
     <p class="text-[40px] font-medium leading-[1.55] max-w-[1100px]">分享技術，不一定是專家的權利。<br>初學者也能成為<span class="text-lime">講者與聽眾之間的橋</span>。</p>
   </div>
-  <aside>第二部分的結論頁，連回核心：初學者也可以參與分享。</aside>
+  <p class="m-0 -mt-4 flex items-center gap-4 text-[28px] text-mute step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100"><span class="rounded-full border-2 border-rose px-4 py-1 text-[24px] font-bold text-rose">前提</span>不確定的內容要查證、說明理解的限制，並接受補充與指正</p>
+  <aside>第二部分的結論頁，連回核心：初學者也可以參與分享。但要負責任地分享。</aside>
 </section>
 
 <!-- 9 後台 -->
@@ -240,16 +282,36 @@ tailwind.config = {
 
 <!-- 13 採訪 -->
 <section class="slide absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none flex-col gap-11 px-[140px] pb-[150px] pt-[120px] bg-paper text-ink" data-t="3" data-foot="text-[#8A8597]">
-  <h2 class="m-0 text-[84px] font-black leading-[1.12] tracking-[-.01em]">我採訪了兩位當地社群的人</h2>
-  <div class="grid flex-1 grid-cols-2 content-center items-start justify-items-center">
-    <div class="flex flex-col items-center gap-10"><div class="grid h-[380px] w-[380px] place-items-center rounded-full border-2 border-[#D9D1BF] bg-[#FAF7F0]"><svg width="200" height="200" viewBox="0 0 64 64" fill="none" stroke="#1D1B2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="社群 Committer icon"><rect x="10" y="14" width="30" height="42" rx="2" fill="#C6DD52"/><path d="M40 28h14v28H40"/><path d="M6 56h52"/><path d="M17 22h4M29 22h4M17 30h4M29 30h4M17 38h4M29 38h4"/><path d="M21 56v-9h8v9"/><path d="M46 36h3M46 44h3"/></svg></div><h3 class="m-0 text-[48px] font-bold">社群 Committer、貢獻者</h3></div>
-    <div class="flex flex-col items-center gap-10"><div class="grid h-[380px] w-[380px] place-items-center rounded-full border-2 border-[#D9D1BF] bg-[#FAF7F0]"><img class="h-[200px] w-[200px] object-contain" alt="Kaigi on Rails 2026 icon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMzAuMS4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogMi4xLjEgQnVpbGQgMTM2KSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGRpc3BsYXk6IG5vbmU7CiAgICAgIH0KCiAgICAgIC5zdDEgewogICAgICAgIGZpbGw6IHVybCgjX+WQjeensOacquioreWumuOCsOODqeODh+ODvOOCt+ODp+ODs18xMCk7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Il/lkI3np7DmnKroqK3lrprjgrDjg6njg4fjg7zjgrfjg6fjg7NfMTAiIGRhdGEtbmFtZT0i5ZCN56ew5pyq6Kit5a6a44Kw44Op44OH44O844K344On44OzIDEwIiB4MT0iMjU2IiB5MT0iMTMwLjkxIiB4Mj0iMjU2IiB5Mj0iNDI0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjZmYyZTliIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjZmI3YTg3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZjNhYjZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjgyIiBzdG9wLWNvbG9yPSIjZTVkNjUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NlZmYwNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgaWQ9ImJnIiBjbGFzcz0ic3QwIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIi8+CiAgPC9nPgogIDxnIGlkPSJmYXZpY29uLWJhc2UiPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik03LjM5LDI0My4yMkwyMzkuMjMsNjkuMzRjOS45NC03LjQ1LDIzLjYtNy40NSwzMy41NCwwbDIzMS44NCwxNzMuODhjOC41Miw2LjM5LDguNTIsMTkuMTcsMCwyNS41NmwtMjMxLjg0LDE3My44OGMtOS45NCw3LjQ1LTIzLjYsNy40NS0zMy41NCwwTDcuMzksMjY4Ljc4Yy04LjUyLTYuMzktOC41Mi0xOS4xNywwLTI1LjU2WiIvPgogICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzAwLjU2LDM4Ny45NGwtNDAuODgsMzAuNjZjLTIuMTIsMS41OS01LjAzLDEuNTktNy4xNSwwbC00MC44OC0zMC42NmMtMy4xOC0yLjM4LTMuMTgtNy4xNSwwLTkuNTNsMjkuOTctMjIuNDgtMTEuOTMtOC45NS0yNi4wNCwxOS41My0xNC44OS0xMS4xNiwyNi4wNC0xOS41My0xMS45MS04LjkzLTI2LjA0LDE5LjUzLTE0Ljg5LTExLjE2LDI2LjA0LTE5LjUzLTExLjkxLTguOTMtMjYuMDQsMTkuNTMtMTQuODktMTEuMTYsMjYuMDQtMTkuNTMtMTEuOTEtOC45My0yNi4wNCwxOS41My0xNC44OS0xMS4xNiwyOC41Mi0yMS4zOS4wMy4wMiwyLjQ4LTEuODYsMTA3LjE4LDgwLjM4LjU5LS40NGM1LjI5LTMuOTcsMTIuNTctMy45NywxNy44NiwwbDM1LjUyLDI2LjY0YzMuMTgsMi4zOCwzLjE4LDcuMTUsMCw5LjUzWk00NzAuMDEsMjUxLjA1bC00MC44OC0zMC42NmMtMi4xMi0xLjU5LTUuMDMtMS41OS03LjE1LDBsLTQwLjg4LDMwLjY2Yy0zLjE4LDIuMzgtMy4xOCw3LjE1LDAsOS41M2wzLjI5LDIuNDctMTA2LjkyLDgwLjE5LDIuNTUsMS45MS0uMjUuMTksMjguMjUsMjEuMTksMTQuODktMTEuMTYtMjUuODQtMTkuMzgsMTEuOTEtOC45MywyNS44NCwxOS4zOCwxNC44OS0xMS4xNi0yNS44NC0xOS4zOCwxMS45MS04LjkzLDI1Ljg0LDE5LjM4LDE0Ljg5LTExLjE2LTI1Ljg0LTE5LjM4LDExLjkxLTguOTMsMjUuODQsMTkuMzgsMTQuODktMTEuMTYtMjUuODQtMTkuMzgsMTEuOS04LjkyLDMyLjYzLDI0LjQ3YzIuMTIsMS41OSw1LjAzLDEuNTksNy4xNSwwbDQwLjg4LTMwLjY2YzMuMTgtMi4zOCwzLjE4LTcuMTUsMC05LjUzWk0yMTEuNjYsMTMzLjU4bDM1LjUyLDI2LjY0YzUuMjksMy45NywxMi41NywzLjk3LDE3Ljg2LDBsLjczLS41NSwxMDYuODMsODAuMTIsMi40OC0xLjg2aC4wMXMyOC40OS0yMS4zNSwyOC40OS0yMS4zNWwtMTQuODktMTEuMTYtMjYsMTkuNS0xMS45MS04LjkzLDI2LTE5LjUtMTQuODktMTEuMTYtMjYsMTkuNS0xMS45MS04LjkzLDI2LTE5LjUtMTQuODktMTEuMTYtMjYsMTkuNS0xMS45MS04LjkzLDI2LTE5LjUtMTQuODktMTEuMTYtMjYsMTkuNS0xMS41Ny04LjY3LDI5LjgzLTIyLjM3YzMuMTgtMi4zOCwzLjE4LTcuMTUsMC05LjUzbC00MC44OC0zMC42NmMtMi4xMi0xLjU5LTUuMDMtMS41OS03LjE1LDBsLTQwLjg4LDMwLjY2Yy0zLjE4LDIuMzgtMy4xOCw3LjE1LDAsOS41M1pNMTMwLjg5LDI1MS4wNWwtMy4yLTIuNCwxMDcuMDMtODAuMjctNC45Ni0zLjcyLS4xNy4xMy0yNi4yMS0xOS42Ni0xNC44OSwxMS4xNiwyNi4yMSwxOS42Ni0xMS45MSw4LjkzLTI2LjIxLTE5LjY2LTE0Ljg5LDExLjE2LDI2LjIxLDE5LjY2LTExLjkxLDguOTMtMjYuMjEtMTkuNjYtMTQuODksMTEuMTYsMjYuMjEsMTkuNjYtMTEuOTEsOC45My0yNi4yMS0xOS42Ni0xNC44OSwxMS4xNiwyNi4yMSwxOS42Ni0xMS41OSw4LjY5LTMyLjcxLTI0LjU0Yy0yLjEyLTEuNTktNS4wMy0xLjU5LTcuMTUsMGwtNDAuODgsMzAuNjZjLTMuMTgsMi4zOC0zLjE4LDcuMTUsMCw5LjUzbDQwLjg4LDMwLjY2YzIuMTIsMS41OSw1LjAzLDEuNTksNy4xNSwwbDQwLjg4LTMwLjY2YzMuMTgtMi4zOCwzLjE4LTcuMTUsMC05LjUzWk0zMDEuNjIsMjU1LjFoLTI5LjIxdi0yLjIzaC0xMy4zOXYtOS41NGgtMi4ydi0yMS45MWgtMS40OXYyMS45MWgtMi4yN3Y5LjU0aC0xNC4wNHYyLjIzaC0yOS4yMXYxLjQ5aDI5LjIxdjIuMjNoMTQuMDR2OS41NGgyLjI3djIxLjkxaDEuNDl2LTIxLjkxaDIuMnYtOS41NGgxMy4zOXYtMi4yM2gyOS4yMXYtMS40OVpNMTU1Ljg5LDI1Ny4wNGMtLjUyLS4zOS0uNTktLjkxLS41OS0xLjE5LDAtLjI4LjA4LS44LjYtMS4xOWwyOC0yMS00Ljk2LTMuNzItMjYuNjEsMTkuOTZjLTEuODksMS40Mi0yLjk4LDMuNTktMi45OCw1Ljk2LDAsMi4zNywxLjA5LDQuNTMsMi45OCw1Ljk1bDI3LjIxLDIwLjQxLS4zOS0uNTEsNC44MS0zLjYxLTI4LjA3LTIxLjA1Wk0yNTYuMDUsMTgxLjQxYzEuNTgsMCwzLjE1LjQ5LDQuNDcsMS40OGwyNS4xOSwxOC44OSw0Ljk2LTMuNzItMjYuNTgtMTkuOTNjLTQuNzMtMy41NS0xMS4zNC0zLjU1LTE2LjA4LDBsLTI3LjIyLDIwLjQxLDQuOTYsMy43MiwyNS44My0xOS4zN2MxLjMyLS45OSwyLjg5LTEuNDgsNC40Ny0xLjQ4Wk0zNTYuMjEsMjU3LjA0bC0yOC43MSwyMS41Myw0Ljk2LDMuNzIsMjcuMzItMjAuNDljMS44OS0xLjQyLDIuOTgtMy41OSwyLjk4LTUuOTUsMC0yLjM3LTEuMDgtNC41NC0yLjk4LTUuOTZsLTI3LjI1LTIwLjQ0LTQuOTYsMy43MiwyOC42NCwyMS40OGMuNTIuMzkuNi45MS42LDEuMTksMCwuMjgtLjA4LjgtLjYsMS4xOVpNMjUxLjU4LDMyOC44MWwtMjUuNzYtMTkuMzItNC45NiwzLjcyLDI3LjE1LDIwLjM3YzIuMzcsMS43Nyw1LjIsMi42Niw4LjA0LDIuNjZzNS42Ny0uODksOC4wNC0yLjY2bDI2LjUxLTE5Ljg4LTQuOTYtMy43Mi0yNS4xMiwxOC44NGMtMi42MywxLjk3LTYuMzEsMS45Ny04LjkzLDBaIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4="></div><h3 class="m-0 text-[48px] font-bold">Kaigi on Rails Organizer</h3></div>
+  <h2 class="m-0 text-[84px] font-black leading-[1.12] tracking-[-.01em]">我採訪了<span class="text-rose2">三種</span>當地社群角色</h2>
+  <div class="grid flex-1 grid-cols-3 content-center items-start justify-items-center gap-10">
+    <div class="flex flex-col items-center gap-8 text-center step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
+      <div class="grid h-[300px] w-[300px] place-items-center rounded-full border-2 border-[#D9D1BF] bg-[#FAF7F0]">
+        <svg width="160" height="160" viewBox="0 0 64 64" fill="none" stroke="#1D1B2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Committer icon"><path d="M6 32h16M42 32h16"/><circle cx="32" cy="32" r="10" fill="#C6DD52"/><path d="M28 32l3 3 5-6"/></svg>
+      </div>
+      <h3 class="m-0 text-[44px] font-bold">Ruby Committer</h3>
+      <p class="m-0 text-[28px] text-[#5E5A6B]">維護語言本身的人</p>
+    </div>
+    <div class="flex flex-col items-center gap-8 text-center step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
+      <div class="grid h-[300px] w-[300px] place-items-center rounded-full border-2 border-[#D9D1BF] bg-[#FAF7F0]">
+        <svg width="160" height="160" viewBox="0 0 64 64" fill="none" stroke="#1D1B2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Contributor icon"><circle cx="16" cy="14" r="6" fill="#F27CAB"/><circle cx="16" cy="50" r="6" fill="#F27CAB"/><circle cx="48" cy="50" r="6" fill="#C6DD52"/><path d="M16 20v24M48 44V28a8 8 0 0 0-8-8H28"/><path d="M33 15l-5 5 5 5"/></svg>
+      </div>
+      <h3 class="m-0 text-[44px] font-bold">Contributor</h3>
+      <p class="m-0 text-[28px] text-[#5E5A6B]">貢獻開源專案的人</p>
+    </div>
+    <div class="flex flex-col items-center gap-8 text-center step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">
+      <div class="grid h-[300px] w-[300px] place-items-center rounded-full border-2 border-[#D9D1BF] bg-[#FAF7F0]">
+        <img class="h-[160px] w-[160px] object-contain" alt="Kaigi on Rails 2026 icon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMzAuMS4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogMi4xLjEgQnVpbGQgMTM2KSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGRpc3BsYXk6IG5vbmU7CiAgICAgIH0KCiAgICAgIC5zdDEgewogICAgICAgIGZpbGw6IHVybCgjX+WQjeensOacquioreWumuOCsOODqeODh+ODvOOCt+ODp+ODs18xMCk7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Il/lkI3np7DmnKroqK3lrprjgrDjg6njg4fjg7zjgrfjg6fjg7NfMTAiIGRhdGEtbmFtZT0i5ZCN56ew5pyq6Kit5a6a44Kw44Op44OH44O844K344On44OzIDEwIiB4MT0iMjU2IiB5MT0iMTMwLjkxIiB4Mj0iMjU2IiB5Mj0iNDI0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjZmYyZTliIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjZmI3YTg3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZjNhYjZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjgyIiBzdG9wLWNvbG9yPSIjZTVkNjUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NlZmYwNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGcgaWQ9ImJnIiBjbGFzcz0ic3QwIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIi8+CiAgPC9nPgogIDxnIGlkPSJmYXZpY29uLWJhc2UiPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik03LjM5LDI0My4yMkwyMzkuMjMsNjkuMzRjOS45NC03LjQ1LDIzLjYtNy40NSwzMy41NCwwbDIzMS44NCwxNzMuODhjOC41Miw2LjM5LDguNTIsMTkuMTcsMCwyNS41NmwtMjMxLjg0LDE3My44OGMtOS45NCw3LjQ1LTIzLjYsNy40NS0zMy41NCwwTDcuMzksMjY4Ljc4Yy04LjUyLTYuMzktOC41Mi0xOS4xNywwLTI1LjU2WiIvPgogICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzAwLjU2LDM4Ny45NGwtNDAuODgsMzAuNjZjLTIuMTIsMS41OS01LjAzLDEuNTktNy4xNSwwbC00MC44OC0zMC42NmMtMy4xOC0yLjM4LTMuMTgtNy4xNSwwLTkuNTNsMjkuOTctMjIuNDgtMTEuOTMtOC45NS0yNi4wNCwxOS41My0xNC44OS0xMS4xNiwyNi4wNC0xOS41My0xMS45MS04LjkzLTI2LjA0LDE5LjUzLTE0Ljg5LTExLjE2LDI2LjA0LTE5LjUzLTExLjkxLTguOTMtMjYuMDQsMTkuNTMtMTQuODktMTEuMTYsMjYuMDQtMTkuNTMtMTEuOTEtOC45My0yNi4wNCwxOS41My0xNC44OS0xMS4xNiwyOC41Mi0yMS4zOS4wMy4wMiwyLjQ4LTEuODYsMTA3LjE4LDgwLjM4LjU5LS40NGM1LjI5LTMuOTcsMTIuNTctMy45NywxNy44NiwwbDM1LjUyLDI2LjY0YzMuMTgsMi4zOCwzLjE4LDcuMTUsMCw5LjUzWk00NzAuMDEsMjUxLjA1bC00MC44OC0zMC42NmMtMi4xMi0xLjU5LTUuMDMtMS41OS03LjE1LDBsLTQwLjg4LDMwLjY2Yy0zLjE4LDIuMzgtMy4xOCw3LjE1LDAsOS41M2wzLjI5LDIuNDctMTA2LjkyLDgwLjE5LDIuNTUsMS45MS0uMjUuMTksMjguMjUsMjEuMTksMTQuODktMTEuMTYtMjUuODQtMTkuMzgsMTEuOTEtOC45MywyNS44NCwxOS4zOCwxNC44OS0xMS4xNi0yNS44NC0xOS4zOCwxMS45MS04LjkzLDI1Ljg0LDE5LjM4LDE0Ljg5LTExLjE2LTI1Ljg0LTE5LjM4LDExLjkxLTguOTMsMjUuODQsMTkuMzgsMTQuODktMTEuMTYtMjUuODQtMTkuMzgsMTEuOS04LjkyLDMyLjYzLDI0LjQ3YzIuMTIsMS41OSw1LjAzLDEuNTksNy4xNSwwbDQwLjg4LTMwLjY2YzMuMTgtMi4zOCwzLjE4LTcuMTUsMC05LjUzWk0yMTEuNjYsMTMzLjU4bDM1LjUyLDI2LjY0YzUuMjksMy45NywxMi41NywzLjk3LDE3Ljg2LDBsLjczLS41NSwxMDYuODMsODAuMTIsMi40OC0xLjg2aC4wMXMyOC40OS0yMS4zNSwyOC40OS0yMS4zNWwtMTQuODktMTEuMTYtMjYsMTkuNS0xMS45MS04LjkzLDI2LTE5LjUtMTQuODktMTEuMTYtMjYsMTkuNS0xMS45MS04LjkzLDI2LTE5LjUtMTQuODktMTEuMTYtMjYsMTkuNS0xMS45MS04LjkzLDI2LTE5LjUtMTQuODktMTEuMTYtMjYsMTkuNS0xMS41Ny04LjY3LDI5LjgzLTIyLjM3YzMuMTgtMi4zOCwzLjE4LTcuMTUsMC05LjUzbC00MC44OC0zMC42NmMtMi4xMi0xLjU5LTUuMDMtMS41OS03LjE1LDBsLTQwLjg4LDMwLjY2Yy0zLjE4LDIuMzgtMy4xOCw3LjE1LDAsOS41M1pNMTMwLjg5LDI1MS4wNWwtMy4yLTIuNCwxMDcuMDMtODAuMjctNC45Ni0zLjcyLS4xNy4xMy0yNi4yMS0xOS42Ni0xNC44OSwxMS4xNiwyNi4yMSwxOS42Ni0xMS45MSw4LjkzLTI2LjIxLTE5LjY2LTE0Ljg5LDExLjE2LDI2LjIxLDE5LjY2LTExLjkxLDguOTMtMjYuMjEtMTkuNjYtMTQuODksMTEuMTYsMjYuMjEsMTkuNjYtMTEuOTEsOC45My0yNi4yMS0xOS42Ni0xNC44OSwxMS4xNiwyNi4yMSwxOS42Ni0xMS41OSw4LjY5LTMyLjcxLTI0LjU0Yy0yLjEyLTEuNTktNS4wMy0xLjU5LTcuMTUsMGwtNDAuODgsMzAuNjZjLTMuMTgsMi4zOC0zLjE4LDcuMTUsMCw5LjUzbDQwLjg4LDMwLjY2YzIuMTIsMS41OSw1LjAzLDEuNTksNy4xNSwwbDQwLjg4LTMwLjY2YzMuMTgtMi4zOCwzLjE4LTcuMTUsMC05LjUzWk0zMDEuNjIsMjU1LjFoLTI5LjIxdi0yLjIzaC0xMy4zOXYtOS41NGgtMi4ydi0yMS45MWgtMS40OXYyMS45MWgtMi4yN3Y5LjU0aC0xNC4wNHYyLjIzaC0yOS4yMXYxLjQ5aDI5LjIxdjIuMjNoMTQuMDR2OS41NGgyLjI3djIxLjkxaDEuNDl2LTIxLjkxaDIuMnYtOS41NGgxMy4zOXYtMi4yM2gyOS4yMXYtMS40OVpNMTU1Ljg5LDI1Ny4wNGMtLjUyLS4zOS0uNTktLjkxLS41OS0xLjE5LDAtLjI4LjA4LS44LjYtMS4xOWwyOC0yMS00Ljk2LTMuNzItMjYuNjEsMTkuOTZjLTEuODksMS40Mi0yLjk4LDMuNTktMi45OCw1Ljk2LDAsMi4zNywxLjA5LDQuNTMsMi45OCw1Ljk1bDI3LjIxLDIwLjQxLS4zOS0uNTEsNC44MS0zLjYxLTI4LjA3LTIxLjA1Wk0yNTYuMDUsMTgxLjQxYzEuNTgsMCwzLjE1LjQ5LDQuNDcsMS40OGwyNS4xOSwxOC44OSw0Ljk2LTMuNzItMjYuNTgtMTkuOTNjLTQuNzMtMy41NS0xMS4zNC0zLjU1LTE2LjA4LDBsLTI3LjIyLDIwLjQxLDQuOTYsMy43MiwyNS44My0xOS4zN2MxLjMyLS45OSwyLjg5LTEuNDgsNC40Ny0xLjQ4Wk0zNTYuMjEsMjU3LjA0bC0yOC43MSwyMS41Myw0Ljk2LDMuNzIsMjcuMzItMjAuNDljMS44OS0xLjQyLDIuOTgtMy41OSwyLjk4LTUuOTUsMC0yLjM3LTEuMDgtNC41NC0yLjk4LTUuOTZsLTI3LjI1LTIwLjQ0LTQuOTYsMy43MiwyOC42NCwyMS40OGMuNTIuMzkuNi45MS42LDEuMTksMCwuMjgtLjA4LjgtLjYsMS4xOVpNMjUxLjU4LDMyOC44MWwtMjUuNzYtMTkuMzItNC45NiwzLjcyLDI3LjE1LDIwLjM3YzIuMzcsMS43Nyw1LjIsMi42Niw4LjA0LDIuNjZzNS42Ny0uODksOC4wNC0yLjY2bDI2LjUxLTE5Ljg4LTQuOTYtMy43Mi0yNS4xMiwxOC44NGMtMi42MywxLjk3LTYuMzEsMS45Ny04LjkzLDBaIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=">
+      </div>
+      <h3 class="m-0 text-[44px] font-bold">Kaigi on Rails<br>Organizer</h3>
+      <p class="m-0 text-[28px] text-[#5E5A6B]">辦研討會的人</p>
+    </div>
   </div>
-  <aside>談他們對技術、公司文化與社群的看法。Organizer 訪談可以呼應自己當 Organizer 的經驗。</aside>
+  <p class="m-0 text-center text-[34px] font-bold step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">「讓<span class="text-rose2">不同學習階段</span>的人，都能享受研討會」</p>
+  <aside>談他們對技術、公司文化與社群的看法（採訪內容 12 月整理後補上）。Organizer 訪談可以呼應自己當 Organizer 的經驗。</aside>
 </section>
 
 <!-- 14 回顧 -->
-<section class="slide absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none flex-col gap-11 px-[140px] pb-[150px] pt-[120px] bg-ink text-paper" data-t="2.5">
+<section class="slide absolute inset-0 flex overflow-hidden invisible opacity-0 [transition:opacity_.35s_ease,visibility_0s_.35s] [&.on]:visible [&.on]:opacity-100 [&.on]:[transition:opacity_.35s_ease] motion-reduce:!transition-none flex-col gap-11 px-[140px] pb-[150px] pt-[120px] bg-ink text-paper" data-t="2">
   <h2 class="m-0 text-[84px] font-black leading-[1.12] tracking-[-.01em]">這些事情，都<span class="text-lime">不是一開始就計畫好的</span></h2>
   <div class="relative my-auto grid grid-cols-4 gap-10 before:absolute before:left-[12%] before:right-[12%] before:top-[90px] before:h-[6px] before:bg-line before:content-['']">
     <div class="relative flex flex-col items-center gap-[22px] text-center"><div class="grid h-[180px] w-[180px] place-items-center rounded-full border-[6px] border-lime bg-ink2 text-[34px] font-black text-lime">參與者</div><p class="text-[28px] leading-normal text-mute">想從社群學技術、<br>認識其他人</p></div>
@@ -257,7 +319,7 @@ tailwind.config = {
     <div class="relative flex flex-col items-center gap-[22px] text-center step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100"><div class="grid h-[180px] w-[180px] place-items-center rounded-full border-[6px] border-lime bg-ink2 text-[34px] font-black text-lime !text-[30px]">Organizer</div><p class="text-[28px] leading-normal text-mute">參與籌備，讓其他人<br>也能加入社群</p></div>
     <div class="relative flex flex-col items-center gap-[22px] text-center step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100"><div class="grid h-[180px] w-[180px] place-items-center rounded-full border-[6px] border-lime bg-ink2 text-[34px] font-black text-lime !text-[30px]">國際交流者</div><p class="text-[28px] leading-normal text-mute">把台灣的連結，<br>延伸到日本</p></div>
   </div>
-  <p class="text-[40px] font-medium leading-[1.55] step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">每一種參與方式，都有它的價值。</p>
+  <p class="text-[40px] font-medium leading-[1.55] step translate-y-6 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none [&.show]:translate-y-0 [&.show]:opacity-100">每一種參與方式，都是讓<span class="text-lime">史萊姆</span>成形的一種材料。</p>
   <aside>各角色開始的時間點口頭補充。</aside>
 </section>
 
@@ -294,6 +356,7 @@ tailwind.config = {
   const prog=document.getElementById('prog');
   slides.forEach((s,i)=>{const f=document.createElement('div');f.className='absolute inset-x-[140px] bottom-14 flex justify-between font-en text-[24px] '+(s.dataset.foot||'text-mute2');f.innerHTML='<span>SITCON 2027</span><span>'+(i+1)+' / '+slides.length+'</span>';s.appendChild(f);});
   let cur=0,stp=0;
+  const total=slides.reduce((t,x)=>t+(+x.dataset.t||0),0);
   const steps=s=>[...s.querySelectorAll('.step')];
   const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+k+') translate(-50%,-50%)';};
   const render=()=>{
@@ -302,7 +365,8 @@ tailwind.config = {
     prog.style.width=((cur+1)/slides.length*100)+'%';
     const a=slides[cur].querySelector('aside');
     notes.innerHTML='';
-    const h=document.createElement('b');h.className='text-lime';h.textContent='第 '+(cur+1)+' 頁・預計 '+slides[cur].dataset.t+' 分鐘';
+    const used=slides.slice(0,cur+1).reduce((t,x)=>t+(+x.dataset.t||0),0);
+    const h=document.createElement('b');h.className='text-lime';h.textContent='第 '+(cur+1)+' 頁・預計 '+slides[cur].dataset.t+' 分鐘（累計 '+used+' / '+total+' 分）';
     const p=document.createElement('div');p.textContent=a?a.textContent:'';
     notes.append(h,p);
     try{history.replaceState(null,'','#s'+(cur+1));}catch(e){}
